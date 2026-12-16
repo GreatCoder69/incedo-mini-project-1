@@ -40,6 +40,24 @@ test('wrong password stays on login and displays an actionable error', async ({ 
   await expect(page).toHaveURL(/\/login/);
 });
 
+for (const [email, path] of [['aarav@northstar.demo', '/dashboard'], ['admin@northstar.demo', '/admin']]) {
+  test(`browser Back skips the sign-in form while ${email} has a session`, async ({ page }) => {
+    await login(page, email);
+    await expect(page).toHaveURL(url => url.pathname === path);
+    await page.goBack();
+    await expect(page).toHaveURL(url => url.pathname === path);
+    await expect(page.getByRole('navigation', { name: 'Main navigation' })).toBeVisible();
+    await expect(page.getByLabel('Email address')).toHaveCount(0);
+
+    // A fresh load of a guest route must also recognize the session cookie.
+    await page.goto('/login');
+    await expect(page).toHaveURL(url => url.pathname === path);
+    await page.getByRole('button', { name: 'Sign out' }).click();
+    await expect(page.getByLabel('Email address')).toBeVisible();
+    await expect(page.getByRole('navigation', { name: 'Main navigation' })).toHaveCount(0);
+  });
+}
+
 test('admin gets live summary and cannot navigate into customer dashboard', async ({ page }) => {
   await login(page, 'admin@northstar.demo');
   await expect(page.getByRole('heading', { name: 'Administration.' })).toBeVisible();

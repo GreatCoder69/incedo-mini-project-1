@@ -4,7 +4,12 @@ import { MatButtonModule } from '@angular/material/button';
 import { Session, errorMessage } from './core';
 
 @Component({
-  selector: 'app-root', imports: [RouterOutlet, RouterLink, RouterLinkActive, MatButtonModule],
+  selector: 'app-root', imports: [RouterOutlet], template: '<router-outlet />'
+})
+export class AppComponent {}
+
+@Component({
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, MatButtonModule],
   template: `
     @if (session.user(); as user) {
       <a class="skip-link" href="#main-content">Skip to content</a>
@@ -24,10 +29,10 @@ import { Session, errorMessage } from './core';
           <footer class="page-footer"><span>Northstar Banking</span><span>Demo environment · No real money</span></footer>
         </div>
       </div>
-    } @else { <router-outlet /> }
+    }
   `
 })
-export class AppComponent {
+export class WorkspaceComponent {
   session = inject(Session); private router = inject(Router);
   leaving = signal(false); logoutError = signal('');
   async logout(): Promise<void> {
