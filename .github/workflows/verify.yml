@@ -1,0 +1,82 @@
+name: Verify banking application
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: northstar_test
+          POSTGRES_USER: northstar_app
+          POSTGRES_PASSWORD: ci-only-password
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DB_URL: jdbc:postgresql://localhost:5432/northstar_test
+      DB_USER: northstar_app
+      DB_PASSWORD: ci-only-password
+      DEMO_ENABLED: 'true'
+      DEMO_PASSWORD: Northstar!2026
+      BANK_INTEREST_AUTOMATIC: 'false'
+      COOKIE_SECURE: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install and build frontend
+        working-directory: frontend
+        run: |
+          npm ci --no-audit --no-fund
+          npm run test:hosting
+          npm run build
+          npx playwright install --with-deps chromium
+      - name: Package UI and test backend against PostgreSQL
+        run: |
+          mkdir -p backend/src/main/resources/static
+          cp -r frontend/dist/northstar/browser/. backend/src/main/resources/static/
+          cd backend
+          chmod +x mvnw
+          ./mvnw -B -ntp verify
+      - name: Start packaged app
+        env:
+          BANK_AUTH_ATTEMPTS_PER_MINUTE: '60'
+        run: |
+          java -jar backend/target/banking-0.1.0.jar > app.log 2>&1 &
+          for attempt in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8080/actuator/health; then exit 0; fi
+            sleep 2
+          done
+          cat app.log
+          exit 1
+      - name: Browser tests
+        working-directory: frontend
+        run: npm run test:e2e
+      - name: Build Render container
+        run: docker build --tag northstar-release:ci .
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: verification-failure
+          path: |
+            app.log
+            frontend/test-results
+            backend/target/surefire-reports
+          retention-days: 3

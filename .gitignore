@@ -1,0 +1,15 @@
+.local/
+**/target/
+**/node_modules/
+**/dist/
+**/.angular/
+**/playwright-report/
+**/test-results/
+backend/src/main/resources/static/
+.env
+.env.*
+!.env.example
+.vercel/
+*.log
+.idea/
+.vscode/

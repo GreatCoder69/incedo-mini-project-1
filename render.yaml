@@ -1,0 +1,27 @@
+# Prepared only. No cloud resources have been created.
+services:
+  - type: web
+    name: northstar-banking
+    runtime: docker
+    plan: free
+    healthCheckPath: /actuator/health
+    autoDeployTrigger: 'off'
+    envVars:
+      - key: DB_URL
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: COOKIE_SECURE
+        value: 'true'
+      - key: DEMO_ENABLED
+        value: 'true'
+      - key: DEMO_PASSWORD
+        sync: false
+      - key: DEMO_ADMIN_PASSWORD
+        sync: false
+      - key: DEMO_INTEREST_SAMPLE
+        value: 'true'
+      - key: API_DOCS_ENABLED
+        value: 'false'

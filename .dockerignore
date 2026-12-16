@@ -1,0 +1,11 @@
+.git
+.local
+**/node_modules
+**/dist
+**/target
+**/.angular
+**/test-results
+**/playwright-report
+backend/src/main/resources/static
+.env*
+**/.vercel
