@@ -8,7 +8,7 @@ Open [InceVault](https://northstar-banking-virid.vercel.app). The home URL opens
 
 - **Customer** · You can create your own account. Select **Create a customer profile** on the sign-in page, register with a fictional name and email, and sign in with the password you chose. You can then open Savings or Current accounts, move demo funds, and view your statements.
 - **Administrator** · Since this is a demo project, the admin password is provided for dashboard review. Sign in with `admin@northstar.demo` and password `IncedoAdminNorthstar!2026` to review account management, monthly savings interest, and transaction-volume reports.
-- **Demo video** · [Google Drive link (placeholder)](https://drive.google.com/file/d/REPLACE_WITH_DEMO_VIDEO_ID/view)
+- **Demo video** · [Incevault Demo Video](https://www.youtube.com/watch?v=zbOrAQ4781M)
 
 ## Run locally on Windows
 
