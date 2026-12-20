@@ -14,7 +14,7 @@ import { Session, errorMessage } from './core';
         <a class="brand" href="/login"><span class="brand-mark" aria-hidden="true">✦</span> InceVault</a>
         <div class="story-content"><span class="eyebrow">A LITTLE CLARITY GOES A LONG WAY</span><h1>Your money.<br>Your direction.</h1><p>A thoughtful space to manage your accounts.<br>Simple by design. Clear at every step.</p>
           <div class="orbit-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><span class="orbit-node"></span></div>
-          <p class="art-caption">Created by Arshabrata Bhaumik as part of Incedo’s Northstar Learning Program.</p>
+          <p class="art-caption">{{ attribution }}</p>
         </div>
       </section>
       <main class="login-form-panel">
@@ -30,11 +30,13 @@ import { Session, errorMessage } from './core';
           </form>
           <div class="demo-note"><p><a class="action-link" routerLink="/register">Create a customer profile</a></p></div>
         </div>
+        <footer class="mobile-credit">{{ attribution }}</footer>
       </main>
     </div>
   `
 })
 export class LoginComponent {
+  protected readonly attribution = 'Created by Arshabrata Bhaumik as part of Incedo’s Northstar Learning Program.';
   private fb = inject(FormBuilder); private session = inject(Session); private router = inject(Router);
   private route = inject(ActivatedRoute);
   expired = this.route.snapshot.queryParamMap.has('expired');

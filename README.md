@@ -6,13 +6,9 @@ A banking demo built with Angular, Spring Boot, and PostgreSQL. All transactions
 
 Open [InceVault](https://northstar-banking-virid.vercel.app). The home URL opens the sign-in page.
 
-| Role | Email | Password |
-| --- | --- | --- |
-| Customer | `aarav@northstar.demo` | Reviewer password supplied separately |
-| Administrator | `admin@northstar.demo` | Admin password supplied separately |
-
-- **Customer** · Create a profile or sign in. Open a Savings or Current account, move demo funds, and view the statement.
-- **Administrator** · Manage account status and open **Reports** for monthly savings interest and the top accounts by transaction volume.
+- **Customer** · You can create your own account. Select **Create a customer profile** on the sign-in page, register with a fictional name and email, and sign in with the password you chose. You can then open Savings or Current accounts, move demo funds, and view your statements.
+- **Administrator** · Since this is a demo project, the admin password is provided for dashboard review. Sign in with `admin@northstar.demo` and password `IncedoAdminNorthstar!2026` to review account management, monthly savings interest, and transaction-volume reports.
+- **Demo video** · [Google Drive link (placeholder)](https://drive.google.com/file/d/REPLACE_WITH_DEMO_VIDEO_ID/view)
 
 ## Run locally on Windows
 
@@ -22,7 +18,7 @@ Install JDK 21+ and Node.js 24 LTS. From the repository root, run the following 
 powershell -ExecutionPolicy Bypass -File .\scripts\Start-Local.ps1
 ```
 
-Open [localhost](http://127.0.0.1:8080). Use either email above with the local-only password `Northstar!2026`. Run `Stop-Local.ps1` to stop local services. After code changes, stop them first and pass `-Rebuild` to `Start-Local.ps1`.
+Open [localhost](http://127.0.0.1:8080). Create your own customer profile, or sign in to the seeded local demo as `aarav@northstar.demo` or `admin@northstar.demo` with the local-only password `Northstar!2026`. Run `Stop-Local.ps1` to stop local services. After code changes, stop them first and pass `-Rebuild` to `Start-Local.ps1`.
 
 ## If the hosted page is blank or slow
 
