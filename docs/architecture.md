@@ -1,12 +1,14 @@
-# Architecture and decisions
+# InceVault architecture
 
-## Phase one boundary
+## Application structure
 
-A modular Spring Boot application serves compiled Angular files and REST endpoints under `/api/v1`. PostgreSQL is the only persisted data store. One browser origin avoids cross-origin session complexity. Modules: identity, account, admin, security, common, and opt-in demo fixtures. Subsequent phases add transaction, statement, interest and reporting modules.
+Locally, Spring Boot serves Angular and the REST API from one origin. On the hosted demo, Vercel serves Angular and forwards `/api/v1` requests to Spring Boot on Render. PostgreSQL stores account records in both environments. The backend includes identity, accounts, transactions, statements, administration, interest, reporting, and opt-in demo data.
 
 ```mermaid
 flowchart LR
-    Browser[Angular in browser] -->|HTTP locally / HTTPS hosted| App[Spring Boot REST + static UI]
+    Browser[Angular in browser] -->|Local| App[Spring Boot REST]
+    Browser -->|Hosted| Vercel[Vercel]
+    Vercel -->|API requests| App
     App -->|JDBC| DB[(PostgreSQL)]
     App --> Security[Spring Security sessions + CSRF]
     App --> Migrations[Flyway migrations]

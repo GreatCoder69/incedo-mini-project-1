@@ -12,7 +12,7 @@ Follow the [deployment guide](deployment.md) to supply the Neon and Render setti
 
 | Check | Expected result |
 | --- | --- |
-| Open the Vercel production URL in a private browser | Northstar loads and `/api/v1/system` on the same origin returns Phase 5 JSON. |
+| Open the Vercel production URL in a private browser | InceVault loads and `/api/v1/system` on the same origin returns Phase 5 JSON. |
 | Sign in as a customer, then refresh an account detail URL | The browser stays on the Vercel domain. The session works after refresh and the statement renders. |
 | Move demo money | Deposit and transfer a small amount. Both balances and statement entries update with the same transfer reference. Sign-out returns you to sign-in. |
 | Verify roles | A customer is redirected out of `/admin/reports`. The separate admin password works and the Reports page shows monthly interest and top accounts. |

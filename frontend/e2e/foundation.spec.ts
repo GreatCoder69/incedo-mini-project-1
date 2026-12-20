@@ -5,16 +5,20 @@ async function login(page: Page, email = 'aarav@northstar.demo') {
   await page.goto('/login');
   await page.getByLabel('Email address').fill(email);
   await page.getByLabel('Password', { exact: true }).fill(password);
-  await page.getByRole('button', { name: 'Sign in to Northstar' }).click();
+  await page.getByRole('button', { name: 'Sign in to InceVault' }).click();
 }
 
 test('customer journey, refresh, account detail, logout, and protected route', async ({ page }) => {
   const pageErrors: string[] = [];
   page.on('pageerror', error => pageErrors.push(error.message));
+  await page.goto('/');
+  await expect(page).toHaveURL(url => url.pathname === '/login');
+  await expect(page.getByRole('heading', { name: 'Sign in to InceVault' })).toBeVisible();
   await page.goto('/dashboard');
   await expect(page).toHaveURL(/\/login/);
   await login(page);
   await expect(page.getByRole('heading', { name: 'Hello, Aarav.' })).toBeVisible();
+  await expect(page.getByRole('contentinfo')).toContainText('Arshabrata Bhaumik');
   await expect(page.getByTestId('total-balance')).toHaveText('₹0.00');
   await expect(page.locator('.account-card')).toHaveCount(2);
   await page.reload();
@@ -35,7 +39,7 @@ test('wrong password stays on login and displays an actionable error', async ({ 
   await page.goto('/login');
   await page.getByLabel('Email address').fill('aarav@northstar.demo');
   await page.getByLabel('Password', { exact: true }).fill('wrong-password');
-  await page.getByRole('button', { name: 'Sign in to Northstar' }).click();
+  await page.getByRole('button', { name: 'Sign in to InceVault' }).click();
   await expect(page.getByRole('alert')).toContainText('Email or password is incorrect');
   await expect(page).toHaveURL(/\/login/);
 });

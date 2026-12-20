@@ -1,4 +1,4 @@
-# Northstar deployment
+# InceVault deployment
 
 The public entry point is Vercel. It serves Angular and forwards `/api/*` to Spring Boot on Render. Spring Boot runs migrations and stores data in Neon PostgreSQL. The browser uses the Vercel origin for both the app and its API, including session cookies and CSRF protection.
 
@@ -10,7 +10,7 @@ Open the project folder and inspect the staged files before the first commit. `.
 
 ## 2. Create the database on Neon
 
-Create a fresh Neon project with PostgreSQL 17. In **Connect**, select the database and role and turn off connection pooling to copy the direct hostname. Set the following in `.env` using the values Neon provides:
+Create a fresh Neon project with PostgreSQL 17 or 18. In **Connect**, select the database and role and turn off connection pooling to copy the direct hostname. Set the following in `.env` using the values Neon provides:
 
 | Setting | Value |
 | --- | --- |
@@ -28,11 +28,13 @@ The Blueprint also enables secure cookies, demo seeding, and the historical inte
 
 ## 4. Deploy Angular on Vercel
 
-Import the same repository into Vercel. Set **Root Directory** to `frontend` and **Node.js Version** to 24.x. Set `RENDER_BACKEND_URL` in **Project → Settings → Environment Variables** for Production. Copy only that setting to Vercel. The build reads the origin from the provider environment, so changing it requires a new Vercel deployment. `vercel.mjs` installs locked dependencies, builds Angular, serves `dist/northstar/browser`, and applies the API and deep-link rewrites.
+Import the same repository into Vercel. Set **Root Directory** to `frontend` and **Node.js Version** to 24.x. Set `RENDER_BACKEND_URL` in **Project → Settings → Environment Variables** for Production. Copy only that setting to Vercel. The build reads the origin from the provider environment, so changing it requires a new Vercel deployment. `vercel.mjs` installs locked dependencies, builds Angular, serves `dist/incevault/browser`, and applies the API and deep-link rewrites.
 
 Open the stable **Production** domain from the Vercel project once the build finishes. Check it in a private browser window. If the browser lands on a Vercel access screen, check the project's production Deployment Protection settings and your team's requirements. Send reviewers the stable Vercel URL and the customer demo login. Share the administrator credentials privately with reviewers who need the admin workflows.
 
 The Render Blueprint uses manual deploys. For future releases with API changes, deploy the compatible Render revision before promoting the corresponding Vercel build.
+
+For the existing demo, keep using the [Vercel production domain](https://northstar-banking-virid.vercel.app) and the existing Render service. The deployed service slug and seeded `@northstar.demo` login addresses identify existing resources and accounts. The current Vercel project was deployed using the CLI from the contents of `frontend`, with the uploaded folder as the project root. The production domain redirects `/` to `/login`.
 
 Vercel Hobby is for personal, non-commercial use. Check the plan eligibility for your submission before choosing Hobby. [Vercel Hobby](https://vercel.com/docs/plans/hobby)
 
@@ -43,13 +45,13 @@ Work through the [release checklist](phase-5-acceptance.md). Render Free can sle
 For a database backup, use a PostgreSQL 17 client against the direct host. Supply `PGHOST`, `PGDATABASE`, `PGUSER`, and `PGSSLMODE=verify-full` in the terminal. Set `PGSSLROOTCERT` to a trusted CA bundle on Windows or to `system` on a supported Unix client. Enter the password at the prompt. [Neon client TLS setup](https://neon.com/docs/connect/connect-securely)
 
 ```powershell
-pg_dump -W --format=custom --no-owner --no-privileges --file .local/northstar.backup
+pg_dump -W --format=custom --no-owner --no-privileges --file .local/incevault.backup
 ```
 
 Verify a restore into a separate empty database. Point the same connection settings to the verification database and run:
 
 ```powershell
-pg_restore -W --exit-on-error --no-owner --no-privileges --dbname $env:PGDATABASE .local/northstar.backup
+pg_restore -W --exit-on-error --no-owner --no-privileges --dbname $env:PGDATABASE .local/incevault.backup
 ```
 
 Keep the backup private and out of Git. Before sharing the app, confirm records survive a Render restart and the API remains accessible through Vercel. A rollback of the app image and a database restore are separate operations.

@@ -12,7 +12,7 @@ async function registerAndSignIn(page: Page) {
   await expect(page.getByRole('status')).toContainText('Profile created');
   await page.getByLabel('Email address').fill(email);
   await page.getByLabel('Password', { exact: true }).fill(password);
-  await page.getByRole('button', { name: 'Sign in to Northstar' }).click();
+  await page.getByRole('button', { name: 'Sign in to InceVault' }).click();
   await expect(page.getByText('No accounts yet.', { exact: false })).toBeVisible();
 }
 

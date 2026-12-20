@@ -3,7 +3,7 @@
   <modelVersion>4.0.0</modelVersion>
   <parent><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-parent</artifactId><version>4.2.0</version><relativePath/></parent>
   <groupId>com.northstar</groupId><artifactId>banking</artifactId><version>0.1.0</version>
-  <name>Northstar Banking</name><description>Banking capstone — phase one foundation</description>
+  <name>InceVault</name><description>Banking account and transaction demo</description>
   <properties><java.version>21</java.version><banking.build.directory>${project.basedir}/target</banking.build.directory></properties>
   <dependencies>
     <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-webmvc</artifactId></dependency>

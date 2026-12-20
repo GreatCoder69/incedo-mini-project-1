@@ -12,7 +12,7 @@ $expected = [IO.Path]::GetFullPath((Join-Path $script:ProjectRoot 'backend/src/m
 if ($resolved -ne $expected -or -not $resolved.StartsWith($script:ProjectRoot, [StringComparison]::OrdinalIgnoreCase)) { throw 'Unsafe generated-assets path.' }
 if (Test-Path -LiteralPath $resolved) { Remove-Item -LiteralPath $resolved -Recurse -Force }
 New-Item -ItemType Directory -Force -Path $resolved | Out-Null
-Get-ChildItem -LiteralPath (Join-Path $script:ProjectRoot 'frontend/dist/northstar/browser') | Copy-Item -Destination $resolved -Recurse -Force
+Get-ChildItem -LiteralPath (Join-Path $script:ProjectRoot 'frontend/dist/incevault/browser') | Copy-Item -Destination $resolved -Recurse -Force
 Push-Location (Join-Path $script:ProjectRoot 'backend')
 $buildPath = Join-Path $script:LocalRoot ('build-' + [Guid]::NewGuid().ToString('N'))
 try {

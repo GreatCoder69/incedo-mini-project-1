@@ -15,7 +15,7 @@ import { Account, Session, errorMessage, rupees, totalBalance } from './core';
       <div class="summary-grid">
         <section class="balance-card"><div class="balance-heading"><span>TOTAL ACCOUNT BALANCE</span><span class="balance-symbol" aria-hidden="true">↗</span></div><div class="balance-value" data-testid="total-balance">{{ money(total(accounts())) }}</div><div class="balance-bottom"><span>Across {{ accounts().length }} accounts</span><span class="currency-tag">INR</span></div></section>
         <section class="metric-card"><span class="metric-icon" aria-hidden="true">▤</span><span class="metric-label">Your accounts</span><strong>{{ accounts().length.toString().padStart(2, '0') }}</strong><span class="muted">One place. A complete view.</span></section>
-        <section class="metric-card"><span class="metric-icon green" aria-hidden="true">✓</span><span class="metric-label">Active accounts</span><strong>{{ active().toString().padStart(2, '0') }}</strong><span class="muted">Account status checked live</span></section>
+        <section class="metric-card"><span class="metric-icon accent" aria-hidden="true">✓</span><span class="metric-label">Active accounts</span><strong>{{ active().toString().padStart(2, '0') }}</strong><span class="muted">Account status checked live</span></section>
       </div>
       <div class="section-heading"><h2>Your accounts</h2><button mat-flat-button type="button" (click)="opening.set(!opening())" [attr.aria-expanded]="opening()" [disabled]="saving()">Open account</button></div>
       @if (opening()) {

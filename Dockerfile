@@ -10,7 +10,7 @@ WORKDIR /workspace/backend
 COPY backend/pom.xml ./
 RUN mvn -B -ntp dependency:go-offline
 COPY backend/src ./src
-COPY --from=ui /workspace/frontend/dist/northstar/browser ./src/main/resources/static
+COPY --from=ui /workspace/frontend/dist/incevault/browser ./src/main/resources/static
 RUN mvn -B -ntp package -DskipTests
 
 FROM eclipse-temurin:21-jre-jammy

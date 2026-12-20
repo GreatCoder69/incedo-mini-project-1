@@ -10,15 +10,15 @@ import { Session, errorMessage } from './core';
   imports: [ReactiveFormsModule, MatButtonModule, MatFormFieldModule, MatInputModule, RouterLink],
   template: `
     <div class="login-layout">
-      <section class="login-story" aria-label="Welcome to Northstar">
-        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">✦</span> northstar<span class="brand-dot">.</span></a>
+      <section class="login-story" aria-label="Welcome to InceVault">
+        <a class="brand" href="/login"><span class="brand-mark" aria-hidden="true">✦</span> InceVault</a>
         <div class="story-content"><span class="eyebrow">A LITTLE CLARITY GOES A LONG WAY</span><h1>Your money.<br>Your direction.</h1><p>A thoughtful space to manage your accounts.<br>Simple by design. Clear at every step.</p>
-          <div class="orbit-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><span class="orbit-star">✦</span><span class="orbit-node"></span><div class="art-caption">A clearer financial perspective <span>↗</span></div></div>
-        </div><div class="story-footer"><span>Built on clarity.</span><span>01 — THE FOUNDATION</span></div>
+          <div class="orbit-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><span class="orbit-node"></span></div>
+          <p class="art-caption">Created by Arshabrata Bhaumik as part of Incedo’s Northstar Learning Program.</p>
+        </div>
       </section>
       <main class="login-form-panel">
-        <span class="environment-tag"><span class="secure-dot"></span> Banking demo</span>
-        <div class="login-form-wrap"><span class="eyebrow dark">WELCOME BACK</span><h2>Make yourself at home.</h2><p class="muted">Sign in to your Northstar workspace.</p>
+        <div class="login-form-wrap"><h2>Sign in to InceVault</h2><p class="muted">Access your banking workspace.</p>
           @if (expired) { <div class="alert info" role="status">Your session has expired. Please sign in again.</div> }
           @if (registered) { <div class="alert info" role="status">Profile created. You can now sign in.</div> }
           @if (unavailable) { <div class="alert error" role="alert">The service could not be reached. Please try again shortly.</div> }
@@ -26,11 +26,10 @@ import { Session, errorMessage } from './core';
             <mat-form-field appearance="outline"><mat-label>Email address</mat-label><input matInput formControlName="email" type="email" autocomplete="username" maxlength="254" placeholder="you@example.com">@if (form.controls.email.invalid) { <mat-error>Enter a valid email address.</mat-error> }</mat-form-field>
             <mat-form-field appearance="outline"><mat-label>Password</mat-label><input matInput formControlName="password" [type]="showPassword() ? 'text' : 'password'" autocomplete="current-password" maxlength="128"><button mat-button matSuffix type="button" (click)="showPassword.set(!showPassword())" [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'">{{ showPassword() ? 'Hide' : 'Show' }}</button><mat-error>Enter your password.</mat-error></mat-form-field>
             @if (error()) { <div class="alert error" role="alert">{{ error() }}</div> }
-            <button mat-flat-button type="submit" class="login-submit" [disabled]="busy()">{{ busy() ? 'Signing in…' : 'Sign in to Northstar' }} <span aria-hidden="true">↗</span></button>
+            <button mat-flat-button type="submit" class="login-submit" [disabled]="busy()">{{ busy() ? 'Signing in…' : 'Sign in to InceVault' }} <span aria-hidden="true">↗</span></button>
           </form>
-          <div class="login-security"><span aria-hidden="true">◇</span> Your session is protected. Always sign out on shared devices.</div>
-          <div class="demo-note"><p>New to Northstar? <a class="action-link" routerLink="/register">Create a customer profile</a>.</p></div>
-        </div><footer class="login-footer">Educational project. No real banking or payment services.</footer>
+          <div class="demo-note"><p><a class="action-link" routerLink="/register">Create a customer profile</a></p></div>
+        </div>
       </main>
     </div>
   `

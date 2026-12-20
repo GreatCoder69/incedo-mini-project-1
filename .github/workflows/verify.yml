@@ -51,7 +51,7 @@ jobs:
       - name: Package UI and test backend against PostgreSQL
         run: |
           mkdir -p backend/src/main/resources/static
-          cp -r frontend/dist/northstar/browser/. backend/src/main/resources/static/
+          cp -r frontend/dist/incevault/browser/. backend/src/main/resources/static/
           cd backend
           chmod +x mvnw
           ./mvnw -B -ntp verify
@@ -70,7 +70,7 @@ jobs:
         working-directory: frontend
         run: npm run test:e2e
       - name: Build Render container
-        run: docker build --tag northstar-release:ci .
+        run: docker build --tag incevault-release:ci .
       - uses: actions/upload-artifact@v4
         if: failure()
         with:

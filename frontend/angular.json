@@ -3,7 +3,7 @@
   "version": 1,
   "cli": { "analytics": false },
   "projects": {
-    "northstar": {
+    "incevault": {
       "projectType": "application",
       "root": "",
       "sourceRoot": "src",
@@ -16,7 +16,7 @@
             "tsConfig": "tsconfig.app.json",
             "styles": ["src/styles.scss"],
             "assets": [{"glob": "**/*", "input": "public"}],
-            "outputPath": "dist/northstar"
+            "outputPath": "dist/incevault"
           },
           "configurations": {
             "production": {
@@ -31,8 +31,8 @@
         "serve": {
           "builder": "@angular/build:dev-server",
           "configurations": {
-            "development": {"buildTarget": "northstar:build:development"},
-            "production": {"buildTarget": "northstar:build:production"}
+            "development": {"buildTarget": "incevault:build:development"},
+            "production": {"buildTarget": "incevault:build:production"}
           },
           "defaultConfiguration": "development"
         }

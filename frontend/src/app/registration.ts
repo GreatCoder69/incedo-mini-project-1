@@ -28,7 +28,7 @@ import { errorMessage, Session } from './core';
           <mat-form-field appearance="outline"><mat-label>Password</mat-label>
             <input matInput formControlName="password" type="password" autocomplete="new-password" maxlength="72">
             <mat-error>Use at least 12 characters.</mat-error>
-            <mat-hint>Use 12 or more characters and a password you use only for this demo.</mat-hint>
+            <mat-hint>Please Use 12 or more characters.</mat-hint>
           </mat-form-field>
           @if (error()) { <p class="alert error" role="alert">{{ error() }}</p> }
           <button mat-flat-button type="submit" class="login-submit" [disabled]="busy()">{{ busy() ? 'Creating profile…' : 'Create profile' }}</button>

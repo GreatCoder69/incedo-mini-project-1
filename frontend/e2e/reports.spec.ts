@@ -30,7 +30,7 @@ test('admin can rerun a completed month and filter top accounts by dates and lim
   await expect(page).toHaveURL(/\/login/);
   await page.getByLabel('Email address').fill('admin@northstar.demo');
   await page.getByLabel('Password', { exact: true }).fill(password);
-  await page.getByRole('button', { name: 'Sign in to Northstar' }).click();
+  await page.getByRole('button', { name: 'Sign in to InceVault' }).click();
   await page.getByRole('link', { name: 'Reports' }).click();
   await expect(page).toHaveURL(/\/admin\/reports$/);
   const runButton = page.getByRole('button', { name: 'Run interest for', exact: false });

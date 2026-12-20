@@ -24,7 +24,8 @@ export const config = {
   framework: 'angular',
   installCommand: 'npm ci',
   buildCommand: 'npm run build',
-  outputDirectory: 'dist/northstar/browser',
+  outputDirectory: 'dist/incevault/browser',
+  redirects: [{ source: '/', destination: '/login', permanent: false }],
   rewrites: [
     { source: '/api/:path*', destination: `${origin}/api/:path*` },
     // Keep asset and missing API responses distinct from Angular navigation.

@@ -13,7 +13,7 @@ async function signIn(page: Page, email: string, password: string) {
   await page.goto('/login');
   await page.getByLabel('Email address').fill(email);
   await page.getByLabel('Password', { exact: true }).fill(password);
-  await page.getByRole('button', { name: 'Sign in to Northstar' }).click();
+  await page.getByRole('button', { name: 'Sign in to InceVault' }).click();
   await expect(page).toHaveURL(email === 'admin@northstar.demo' ? /\/admin$/ : /\/dashboard$/);
 }
 

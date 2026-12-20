@@ -12,11 +12,12 @@ function evaluate(url) {
 }
 
 test('Vercel routes API requests to the given origin and serves Angular deep links', () => {
-  const result = evaluate('https://northstar-api.onrender.com/');
+  const result = evaluate('https://incevault-api.onrender.com/');
   assert.equal(result.status, 0, result.stderr);
   const config = JSON.parse(result.stdout);
-  assert.equal(config.outputDirectory, 'dist/northstar/browser');
-  assert.deepEqual(config.rewrites[0], { source: '/api/:path*', destination: 'https://northstar-api.onrender.com/api/:path*' });
+  assert.equal(config.outputDirectory, 'dist/incevault/browser');
+  assert.deepEqual(config.redirects, [{ source: '/', destination: '/login', permanent: false }]);
+  assert.deepEqual(config.rewrites[0], { source: '/api/:path*', destination: 'https://incevault-api.onrender.com/api/:path*' });
   for (const source of ['/login', '/register', '/dashboard', '/admin', '/admin/reports', '/accounts/:id']) {
     assert.ok(config.rewrites.some(rule => rule.source === source && rule.destination === '/index.html'));
   }
